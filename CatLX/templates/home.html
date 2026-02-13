@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="home-section">
+  <h1>Find and Help Cats Faster</h1>
+
+  <p class="subtitle">
+    CatLX is a platform for reporting lost, found and adoption cats in your city.
+  </p>
+
+  <div class="hero-stats">
+    <div>
+      <strong>{{ lost }}</strong>
+      <span>Lost</span>
+    </div>
+    <div>
+      <strong>{{ found }}</strong>
+      <span>Found</span>
+    </div>
+    <div>
+      <strong>{{ adoption }}</strong>
+      <span>Adoption</span>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <a href="/announcements/" class="primary-btn">Browse Announcements</a>
+    <a href="/announcements/create/" class="secondary-btn">Create Announcement</a>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-wrapper">
+  <div class="glass-card">
+    <section class="how-it-works">
+
+      <h2>How It Works</h2>
+
+      <div class="steps">
+
+        <div class="step">
+          <h3>1. Create Post</h3>
+          <p>Report a lost, found or adoption cat in your district.</p>
+        </div>
+
+        <div class="step">
+          <h3>2. Connect</h3>
+          <p>People can contact you directly through the platform.</p>
+        </div>
+
+        <div class="step">
+          <h3>3. Help Cats</h3>
+          <p>Together we increase chances of safe return and adoption.</p>
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+</section>
+
+
+<!-- WHY SECTION -->
+<section class="why">
+  <div class="why-card">
+    <h2>Why CatLX?</h2>
+
+    <div class="why-grid">
+      <div>
+        <h3>Local Focus</h3>
+        <p>All announcements are organized by district for faster response.</p>
+      </div>
+
+      <div>
+        <h3>Real-Time Updates</h3>
+        <p>See newly posted cats immediately after publication.</p>
+      </div>
+
+      <div>
+        <h3>Community Driven</h3>
+        <p>Built to help people reunite with their pets faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Ready to Help?</h2>
+  <p>Join the community and make a difference today.</p>
+  <a href="/announcements/create/" class="cta-button">Create Announcement</a>
+</section>
+
+{% endblock %}
+
+
+
+

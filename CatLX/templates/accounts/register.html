@@ -1,0 +1,33 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+
+<section class="auth-section">
+  <div class="auth-card">
+
+    <h1>Register</h1>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div>
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div style="color:#b23b3b; font-size:13px;">
+              {{ field.errors }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="auth-btn">Create Account</button>
+
+    </form>
+
+  </div>
+</section>
+
+{% endblock %}

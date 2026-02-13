@@ -1,0 +1,31 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+
+<section class="auth-section">
+  <div class="auth-card">
+
+    <h1>Login</h1>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      {{ form.non_field_errors }}
+
+      <div>
+        <label>Username</label>
+        {{ form.username }}
+      </div>
+
+      <div>
+        <label>Password</label>
+        {{ form.password }}
+      </div>
+
+      <button type="submit" class="auth-btn">Login</button>
+
+    </form>
+
+  </div>
+</section>
+
+{% endblock %}

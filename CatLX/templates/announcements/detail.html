@@ -1,0 +1,51 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+  <div class="card" style="margin-bottom: 20px;">
+    <div class="badge">{{ announcement.category|title }}</div>
+    <h2>{{ announcement.title }}</h2>
+    <p>{{ announcement.description }}</p>
+    <p><strong>Date:</strong> {{ announcement.date_time }}</p>
+    <p><strong>Address:</strong> {{ announcement.address }}</p>
+    <p><strong>District:</strong> {{ announcement.district }}</p>
+    <p><strong>Status:</strong> {{ announcement.status|title }}</p>
+    <p><strong>Contact:</strong> {{ announcement.contact_phone }}</p>
+    {% if announcement.photos.all %}
+      <div class="grid">
+        {% for photo in announcement.photos.all %}
+          <div class="card">
+            <img src="{{ photo.image.url }}" alt="Cat" style="max-width: 100%; border-radius: 12px;">
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <div style="display: flex; gap: 10px; margin-top: 16px;">
+        <a href="{% url 'chat_start' announcement.id %}"><button class="secondary" type="button">Message Owner</button></a>
+        {% if announcement.created_by == user %}
+          <a href="{% url 'edit_announcement' announcement.id %}"><button type="button">Edit</button></a>
+          <a href="{% url 'delete_announcement' announcement.id %}"><button class="secondary" type="button">Delete</button></a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Comments</h3>
+    {% for comment in comments %}
+      <p><strong>{{ comment.author.username }}:</strong> {{ comment.body }}</p>
+    {% empty %}
+      <p>No comments yet.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'add_comment' announcement.id %}">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit">Post Comment</button>
+      </form>
+    {% else %}
+      <p><a href="/login/">Login</a> to comment.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+
+<section class="profile-wrapper">
+
+  <div class="profile-card">
+
+    <div class="profile-header">
+
+      {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" class="avatar">
+      {% else %}
+        <div class="avatar-placeholder">
+          {{ user.username|first|upper }}
+        </div>
+      {% endif %}
+
+      <div class="profile-info">
+        <h2>{{ user.username }}</h2>
+        <p class="profile-email">{{ user.email }}</p>
+        <p class="profile-phone">{{ user.profile.phone_number }}</p>
+
+        <div class="profile-actions">
+
+          <a href="{% url 'profile_edit' %}" class="secondary-btn">
+            Edit Profile
+          </a>
+
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+              Logout
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

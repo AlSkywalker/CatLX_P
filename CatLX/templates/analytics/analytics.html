@@ -1,0 +1,43 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+  <div class="card">
+    <h2>District Analytics</h2>
+    <canvas id="chart" height="120"></canvas>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    fetch('/api/analytics/districts/')
+      .then(resp => resp.json())
+      .then(data => {
+        const districts = [...new Set(data.map(item => item.district || 'Unknown'))];
+        const categories = ['lost', 'found', 'adoption'];
+        const datasets = categories.map(cat => ({
+          label: cat,
+          backgroundColor: cat === 'lost' ? '#d35d47' : cat === 'found' ? '#3a9d63' : '#f0a04b',
+          data: districts.map(d => {
+            const row = data.find(item => (item.district || 'Unknown') === d && item.category === cat);
+            return row ? row.count : 0;
+          })
+        }));
+
+        const ctx = document.getElementById('chart');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: districts,
+            datasets: datasets,
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+      });
+  </script>
+{% endblock %}

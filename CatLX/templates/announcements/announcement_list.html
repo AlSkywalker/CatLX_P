@@ -1,0 +1,64 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="browse-section">
+
+  <div class="card filter-card">
+    <h2>Browse Announcements</h2>
+
+    <form class="filters" method="get">
+      <input type="text" name="q" placeholder="Search keywords" value="{{ request.GET.q }}">
+
+      <select name="category">
+        <option value="">All categories</option>
+        <option value="lost">Lost</option>
+        <option value="found">Found</option>
+        <option value="adoption">Adoption</option>
+      </select>
+
+      <input type="text" name="district" placeholder="District" value="{{ request.GET.district }}">
+
+      <input type="date" name="date_from" value="{{ request.GET.date_from }}">
+      <input type="date" name="date_to" value="{{ request.GET.date_to }}">
+
+      <button type="submit" class="primary-btn">Filter</button>
+    </form>
+  </div>
+
+
+  <div class="grid announcement-grid">
+    {% for announcement in announcements %}
+      <div class="card announcement-card">
+        <div class="badge">{{ announcement.category|title }}</div>
+
+        <h3>
+          <a href="{% url 'announcement_detail' announcement.pk %}">
+            {{ announcement.title }}
+          </a>
+        </h3>
+
+        <p class="description">
+          {{ announcement.description|truncatewords:24 }}
+        </p>
+
+        <div class="meta">
+          <span><strong>District:</strong> {{ announcement.district }}</span>
+          <span><strong>Contact:</strong> {{ announcement.contact_phone }}</span>
+        </div>
+      </div>
+
+    {% empty %}
+      <div class="empty-state">
+        <h3>No announcements found</h3>
+        <p>Try adjusting filters or create a new announcement.</p>
+        <a href="/announcements/create/" class="primary-btn">
+          Create Announcement
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+</section>
+
+{% endblock %}

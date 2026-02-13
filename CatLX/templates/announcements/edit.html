@@ -1,0 +1,42 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+  <div class="card">
+    <h2>Edit Announcement</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <label for="id_photos">Photos</label>
+      <input type="file" name="photos" id="id_photos" multiple>
+      <div id="photo-preview" class="grid" style="margin: 12px 0;"></div>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script>
+    const input = document.querySelector('input[type="file"][name="photos"]');
+    const preview = document.getElementById('photo-preview');
+    if (input && preview) {
+      input.addEventListener('change', () => {
+        preview.innerHTML = '';
+        [...input.files].forEach(file => {
+          const reader = new FileReader();
+          reader.onload = e => {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.alt = 'Preview';
+            img.style.maxWidth = '100%';
+            img.style.borderRadius = '12px';
+            const wrap = document.createElement('div');
+            wrap.className = 'card';
+            wrap.appendChild(img);
+            preview.appendChild(wrap);
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    }
+  </script>
+{% endblock %}

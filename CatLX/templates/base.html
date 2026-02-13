@@ -1,0 +1,90 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatLX</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<header>
+  <nav>
+
+    <!-- LOGO -->
+    <a href="/" class="logo-link">
+      <img src="{% static 'img/catlogo.png' %}" alt="CatLX">
+      <span>CatLX</span>
+    </a>
+
+    <!-- NAV LINKS -->
+    <div class="links">
+
+      <a href="/">Home</a>
+      <a href="/announcements/">Browse</a>
+      <a href="/announcements/create/">Create</a>
+      <a href="/map/">Map</a>
+      <a href="/analytics/">Analytics</a>
+      <a href="/chat/">Chat</a>
+
+      {% if user.is_authenticated %}
+
+        <!-- MINI AVATAR -->
+        <a href="{% url 'profile' %}" class="nav-avatar">
+          {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}">
+          {% else %}
+            {{ user.username|first|upper }}
+          {% endif %}
+        </a>
+
+      {% else %}
+
+        <a href="/login/">Login</a>
+        <a href="/register/" class="nav-btn">Register</a>
+
+      {% endif %}
+
+    </div>
+
+  </nav>
+</header>
+
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <p>© 2026 CatLX. All rights reserved.</p>
+    <p class="author">Created by Alikhan Auyezbek, Madina Zhunis</p>
+  </div>
+</footer>
+{% if user.is_authenticated %}
+  <a href="{% url 'profile' %}">Profile</a>
+
+  <form method="post" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="nav-logout">Logout</button>
+  </form>
+{% else %}
+  <a href="{% url 'login' %}">Login</a>
+  <a href="{% url 'register' %}">Register</a>
+{% endif %}
+
+
+<footer>
+  CatLX MVP · Lost, Found, Adoption
+</footer>
+
+{% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

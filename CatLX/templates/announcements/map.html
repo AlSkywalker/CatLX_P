@@ -1,0 +1,46 @@
+﻿{% extends 'base.html' %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    #map { height: 70vh; border-radius: 16px; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2>Map View</h2>
+    <div id="map"></div>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const map = L.map('map').setView([51.1694, 71.4491], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+    }).addTo(map);
+
+    const colors = {
+      lost: '#d35d47',
+      found: '#3a9d63',
+      adoption: '#f0a04b',
+    };
+
+    fetch('/api/announcements/?status=active')
+      .then(resp => resp.json())
+      .then(data => {
+        data.forEach(item => {
+          if (!item.map_lat || !item.map_lng) return;
+          const marker = L.circleMarker([item.map_lat, item.map_lng], {
+            radius: 8,
+            color: colors[item.category] || '#333',
+            fillColor: colors[item.category] || '#333',
+            fillOpacity: 0.85,
+          }).addTo(map);
+          marker.bindPopup(`<strong>${item.title}</strong><br/>${item.category}`);
+        });
+      });
+  </script>
+{% endblock %}

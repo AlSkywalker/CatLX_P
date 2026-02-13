@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="profile-wrapper">
+
+  <div class="profile-card">
+
+    <h2>Edit Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="auth-form">
+      {% csrf_token %}
+
+      {{ u_form.as_p }}
+      {{ p_form.as_p }}
+
+      <button type="submit" class="primary-btn">
+        Save Changes
+      </button>
+    </form>
+
+  </div>
+
+</section>
+
+{% endblock %}

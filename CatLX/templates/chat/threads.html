@@ -1,0 +1,32 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<section class="chat-section">
+  <div class="chat-card">
+    <h2>Your Chats</h2>
+
+    {% for thread in threads %}
+      <a class="chat-item" href="{% url 'chat_thread' thread.id %}">
+        <div class="chat-left">
+          {% if thread.announcement.photos.first %}
+            <img src="{{ thread.announcement.photos.first.image.url }}" class="chat-thumb">
+          {% endif %}
+        </div>
+
+        <div class="chat-right">
+          <strong>{{ thread.announcement.title }}</strong>
+          <p>
+            {% if request.user == thread.user1 %}
+              {{ thread.user2.username }}
+            {% else %}
+              {{ thread.user1.username }}
+            {% endif %}
+          </p>
+        </div>
+      </a>
+    {% empty %}
+      <p>No chats yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
